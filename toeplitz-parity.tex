@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\wind}{\operatorname{wind}}
+
+\hypersetup{pdftitle={A parity obstruction to the stability of random banded Toeplitz matrices},pdfauthor={Yitzchak Shmalo}}
+
+\title{A parity obstruction to the stability of\\random banded Toeplitz matrices}
+\author{Yitzchak Shmalo\\
+\small Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A sequence of $n\times n$ banded Toeplitz matrices with symbol
+$\sum_{j=-r}^{s}\xi_jz^j$ is stable if the matrices are invertible with uniformly
+bounded inverses for all large $n$. Let the coefficients be independent with a common
+real distribution, and let $G(z)=\sum_{j=0}^{r+s}\xi_{j-r}z^j$. The number of zeros
+of $G$ in the unit disk has the parity fixed by the sign of $G(1)G(-1)$. It follows that for odd $r+s$ the probability of stability is at most $1/2$, for every
+distribution and every split into $r$ and $s$, and that in general it is at most
+$1/2+O((r+s)^{-1/2})$. No moment assumption is needed.
+Consequently a recent theorem asserting that balanced bands are stable with
+probability $1-c-o(1)$ can hold only with $c\ge1/2$. Its proof treats a window of
+about $(r+s)^{9/10}$ values of the zero count as a single value.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $r,s\ge0$ be integers, let $x_{-r},\dots,x_s$ be numbers, and let $T_n(P)$ be the
+$n\times n$ matrix with entries $(T_n)_{jk}=x_{k-j}$ for $-r\le k-j\le s$ and $0$
+otherwise. Its symbol is the Laurent polynomial $P(z)=\sum_{j=-r}^{s}x_jz^j$. The
+sequence $(T_n(P))_{n\ge1}$ is called \emph{stable} if $T_n(P)$ is invertible for all
+large $n$ and the norms of the inverses stay bounded. By the classical theory
+\cite[Chapter~3]{BG}, this holds exactly when $P$ has no zero on the unit circle $\T$
+and the winding number of $P|_{\T}$ about the origin is zero. In terms of the
+polynomial
+\[
+G_m(z):=z^rP(z)=\sum_{j=0}^{m}x_{j-r}z^j,\qquad m:=r+s,
+\]
+the winding number is $\nu-r$, where $\nu$ is the number of zeros of $G_m$ in the open
+unit disk $\D$, counted with multiplicity. So stability asks for no zeros on $\T$ and
+exactly $r$ zeros in $\D$.
+
+We take the coefficients to be random: $\xi_0,\xi_1,\dots$ are independent real random
+variables with a common distribution (we write $\PP$ for probability and $\E$ for
+expectation), and $G_m(z)=\sum_{j=0}^m\xi_jz^j$. We call a
+split of $m$ into $r+s$ a \emph{band}. For odd $m=2q+1$ put
+\[
+U:=\sum_{i=0}^{q}\xi_{2i},\qquad V:=\sum_{i=0}^{q}\xi_{2i+1}.
+\]
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item[(i)] If $G_m(1)G_m(-1)\ne0$, then $\nu$ is odd when $G_m(1)G_m(-1)<0$ and even when
+$G_m(1)G_m(-1)>0$.
+\item[(ii)] If $m$ is odd, then
+\[
+\PP\bigl(G_m(1)G_m(-1)<0\bigr)=\PP\bigl(G_m(1)G_m(-1)>0\bigr)=\tfrac12\,\PP\bigl(|U|\ne|V|\bigr)\le\tfrac12 .
+\]
+\item[(iii)] If the distribution is not concentrated at one point, then as
+$m\to\infty$ both probabilities in (ii) tend to $1/2$, and
+$\PP(G_m(1)G_m(-1)=0)\to0$, each with an error $O(m^{-1/2})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:stab}
+Let $(r,s)$ be any band with $r+s=m$.
+\begin{enumerate}
+\item[(i)] If $m$ is odd, then $\PP\bigl((T_n(P))_{n\ge1}\text{ is stable}\bigr)\le\frac12$.
+\item[(ii)] For every distribution,
+$\max_{r+s=m}\PP\bigl((T_n(P))_{n\ge1}\text{ is stable}\bigr)\le\frac12+O(m^{-1/2})$.
+\end{enumerate}
+\end{corollary}
+
+In words, the parity of $\nu$ can be read off from the values of $G_m$ at $1$ and at $-1$,
+and for large $m$ it is close to a fair coin. We prove this, and deduce that no band of
+large width is stable with probability much above one half. The order $m^{-1/2}$ in
+Theorem~\ref{thm:main}(iii) cannot be improved in general: for Rademacher coefficients
+and odd $m$ the probability $\PP(G_m(1)G_m(-1)=0)=\PP(|U|=|V|)$ is of exactly that order.
+The constants in the error terms depend on the distribution. Part (i) of the theorem is
+an elementary fact about real polynomials. The content of the corollary is that this one
+bit of information about $\nu$ is already enough to keep the stability probability away
+from $1$, for Rademacher coefficients as much as for heavy-tailed ones.
+
+\subsection*{What was known}
+For Littlewood polynomials, that is for Rademacher coefficients, Yakir \cite{Yakir}
+proved that $\nu/m\to1/2$ in probability, with $|\nu-m/2|\le m^{9/10}$ with high
+probability, which answered a question recorded in \cite[Problem~4.15]{HL} and asked
+also in \cite{BCFJ}. Manrique \cite{Manrique} extended this estimate to a class
+$\mathcal H$ of distributions (mean zero, variance one, a finite fourth moment and two
+small-ball conditions) and applied it to banded Toeplitz matrices. Theorem~2.1 of
+\cite{Manrique} states that under $\mathcal H$ a balanced band ($r=s$) has
+$\lim_n\sigma_{\min}(T_n)>0$, with an explicit lower bound, with probability
+$1-c_3-O((\log m)^{-1/2})$ for some $c_3\in(0,1)$ depending on the distribution, and
+that unbalanced bands are exponentially unstable with probability of the same form.
+Corollary~\ref{cor:stab} shows that the first statement can hold only with
+$c_3\ge\frac12$. Section~\ref{sec:gap} points to the step of the proof that fails. All
+references to \cite{Manrique} are to the first arXiv version.
+
+We do not decide whether the stability probability of a balanced band tends to zero,
+which we expect.
+
+\section{Proofs}\label{sec:proofs}
+
+\subsection*{Parity}
+Suppose $G_m(1)G_m(-1)\ne0$. The polynomial $G_m$ is real and not identically zero, so
+its zeros off the real axis come in conjugate pairs of equal modulus and multiplicity.
+Hence $\nu$ has the parity of the number of zeros in the interval $(-1,1)$, counted with
+multiplicity. A real polynomial changes sign exactly at its zeros of odd multiplicity, so
+this number is odd exactly when $G_m(1)$ and $G_m(-1)$ have opposite signs. This is
+Theorem~\ref{thm:main}(i).
+
+\subsection*{Odd degrees}
+For $m=2q+1$ we have $G_m(1)=U+V$ and $G_m(-1)=U-V$, so
+$G_m(1)G_m(-1)=U^2-V^2$. The sums $U$ and $V$ have $q+1$ terms each, so they are
+independent and have the same distribution. Exchanging them gives
+$\PP(|U|<|V|)=\PP(|U|>|V|)$, which is Theorem~\ref{thm:main}(ii).
+
+\subsection*{Large degrees}
+Write $Q(X,l):=\sup_x\PP(x\le X\le x+l)$. We use the inequality of Kolmogorov and
+Rogozin \cite{Rogozin,Esseen}: there is an absolute constant $A$ such that for a sum
+$S_N$ of $N$ independent copies of $X$ and $0<l\le L$,
+\begin{equation}\label{eq:kr}
+Q(S_N,L)\le\frac{AL}{l\sqrt{N\,(1-Q(X,l))}}.
+\end{equation}
+In particular, if $X$ is not constant then there is $C$, depending on its distribution,
+with
+\begin{equation}\label{eq:conc}
+\PP\bigl(|S_N-x|\le M\bigr)\le\frac{C(1+M)}{\sqrt N}\qquad(x\in\mathbb R,\ M\ge0,\ N\ge1).
+\end{equation}
+For odd $m$, $\PP(|U|=|V|)\le\PP(U-V=0)+\PP(U+V=0)$. The variable $U-V$ is a sum of
+$q+1$ independent copies of $\xi_0-\xi_1$, and $U+V$ is a sum of $m+1$ copies of
+$\xi_0$. By \eqref{eq:conc} both probabilities are $O(m^{-1/2})$, and (ii) gives (iii).
+
+Let $m=2q$, and set
+\[
+U':=\sum_{i=0}^{q-1}\xi_{2i},\qquad V:=\sum_{i=0}^{q-1}\xi_{2i+1},\qquad
+\xi:=\xi_{2q}.
+\]
+Then $G_m(1)=U'+\xi+V$ and $G_m(-1)=U'+\xi-V$, so $G_m(1)G_m(-1)$ has the sign of
+$|U'+\xi|-|V|$. As above, $\PP(|U'|<|V|)=\PP(|U'|>|V|)=\frac12\PP(|U'|\ne|V|)$, and this
+is $\frac12-O(q^{-1/2})$ by \eqref{eq:conc}. Since
+$\bigl||U'+\xi|-|U'|\bigr|\le|\xi|$, the signs of $|U'+\xi|-|V|$ and $|U'|-|V|$ can differ,
+or the first can vanish, only on the event
+\[
+F:=\bigl\{\,\bigl||U'|-|V|\bigr|\le|\xi|\,\bigr\}.
+\]
+Now $\bigl||a|-|b|\bigr|=\min\{|a-b|,|a+b|\}$, so
+\[
+\PP(F)\le\PP\bigl(|D|\le|\xi|\bigr)+\PP\bigl(|S|\le|\xi|\bigr),\qquad D:=U'-V,\quad S:=U'+V,
+\]
+where $\xi$ is independent of $(D,S)$. Here $D$ is a sum of $q$ independent copies of
+$\xi_0-\xi_1$ and $S$ is a sum of $2q$ copies of $\xi_0$. Let $W(t):=\PP(|\xi_0|\ge t)$ and
+take $a>0$ with $\PP(|\xi_0|\le a)\ge3/4$. For $t>2a$ an interval of length $t/2$ that meets
+$\{|y|\ge t\}$ misses $[-a,a]$, so $Q(\xi_0,t/2)\le\max\{1-W(t),1/4\}$, and therefore
+$1-Q(\xi_0,t/2)\ge\frac34W(t)$. The same holds for $\xi_0-\xi_1$, since
+$Q(\xi_0-\xi_1,l)\le Q(\xi_0,l)$. So \eqref{eq:kr} with $l=t/2$ and $L=2t$ gives
+\[
+\PP(|D|\le t)+\PP(|S|\le t)\le\frac{C'}{\sqrt{q\,W(t)}}\qquad(t>2a),
+\]
+and for $t\le 2a$ the left side is at most $C'/\sqrt q$ by \eqref{eq:conc}. Hence
+\[
+\PP(F)\le\frac{C'}{\sqrt q}\Bigl(1+\E\,W(|\xi|)^{-1/2}\Bigr).
+\]
+Finally $\xi$ has the distribution of $\xi_0$, so $\PP(W(|\xi|)\le u)\le u$ for
+$u\in[0,1]$, and therefore $\E\,W(|\xi|)^{-1/2}\le2$. So $\PP(F)=O(q^{-1/2})$, which
+proves Theorem~\ref{thm:main}(iii). \qed
+
+\subsection*{Stability}
+If $(T_n(P))$ is stable, then $G_m$ has no zeros on $\T$, so $G_m(1)G_m(-1)\ne0$, and
+$\nu=r$. By Theorem~\ref{thm:main}(i) the sign of $G_m(1)G_m(-1)$ is then $(-1)^r$. So
+the probability of stability is at most $\PP\bigl((-1)^rG_m(1)G_m(-1)>0\bigr)$, and
+Theorem~\ref{thm:main}(ii) and (iii) give Corollary~\ref{cor:stab}. A distribution
+concentrated at one point needs no probability: then $T_n(P)$ is zero, or $G_m$ is a
+multiple of $1+z+\dots+z^m$, whose zeros lie on $\T$ when $m\ge1$. \qed
+
+The same argument bounds the zero count itself. For a distribution that is not
+concentrated at one point, $\sup_k\PP(\nu=k)\le\frac12+O(m^{-1/2})$, because each $k$ has one
+parity and $\PP(G_m(1)G_m(-1)=0)=O(m^{-1/2})$.
+
+\subsection*{Block symbols}
+The argument extends to some matrix-valued symbols. Let the coefficients $\xi_j$ be
+independent identically distributed random real $d\times d$ matrices, with entries
+having any joint distribution, and let $T_n$ be the corresponding block Toeplitz matrix.
+
+\begin{proposition}\label{prop:block}
+If $d$ and $m$ are odd, then for every band with $r+s=m$ the probability that $(T_n)$ is
+stable is at most $\frac12$.
+\end{proposition}
+
+\begin{proof}
+Stability implies that the Toeplitz operator with symbol $P$ is invertible. Then
+$\det P$ has no zeros on $\T$ and winding number zero \cite[Chapter~6]{BS}. So
+$\det G_m$, a real polynomial, has no zeros on $\T$ and exactly $rd$ zeros in $\D$, and
+by the parity argument the sign of $\det G_m(1)\det G_m(-1)$ is $(-1)^{rd}$. With $U$
+and $V$ as above, now matrices, this product is $\det(U+V)\det(U-V)$. Exchanging $U$ and
+$V$ multiplies it by $(-1)^d=-1$. Hence it is positive and negative with the same
+probability, which is at most $\frac12$.
+\end{proof}
+
+\section{The balanced case in the preprint}\label{sec:gap}
+
+The proof of \cite[Theorem~2.1]{Manrique} starts from the right condition, $\nu=r$. It
+then uses the zero count estimate \cite[Theorem~3.1]{Manrique}, which says that with
+probability $1-O((\log m)^2m^{-1/10})$
+\[
+\Bigl|\frac{\nu}{m}-\frac12\Bigr|\le m^{-1/10},
+\]
+and it concludes that $m/2-m^{-1/10}\le r\le m/2+m^{-1/10}$, hence that $r=m/2=\nu$ for
+large $m$. The estimate controls $\nu/m$ to within $m^{-1/10}$, so it controls $\nu$
+itself only to within $m^{9/10}$:
+\[
+\frac m2-m^{9/10}\le\nu\le\frac m2+m^{9/10}.
+\]
+This window contains about $2m^{9/10}$ integers and gives no information on the
+probability of any one of them. The conclusion $\PP(\nu=m/2)=1-o(1)$ contradicts
+Theorem~\ref{thm:main}: that event has probability at most $\frac12+o(1)$.
+
+The same step, $\nu=m/2$ with high probability, is used to get a nonzero winding number
+for every unbalanced band. When $|r-s|>2m^{9/10}$ the window alone gives $\nu\ne r$, and
+the conclusion that such bands are unstable with high probability follows. For smaller
+$|r-s|>0$ the window allows $\nu=r$.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Does $\PP(\nu=m/2)$ tend to zero, so that balanced bands are unstable with
+probability tending to one? Parity gives one bit of information about $\nu$. What is
+needed is anticoncentration of $\nu$ on a finer scale, for instance a local limit
+theorem. Yakir \cite{Yakir} expects fluctuations of order $\sqrt m$.
+\item Is $\nu$ asymptotically equidistributed modulo $3$, or modulo $4$? The proof uses
+that zeros off the real axis pair up, which keeps the parity and loses everything else.
+Values of $G_m$ at finitely many real points do not determine $\nu$ modulo any larger
+number.
+\item For independent complex coefficients there is no pairing of zeros and the argument
+says nothing. Is the stability probability of a balanced band still bounded away from
+one?
+\item Proposition~\ref{prop:block} needs $d$ odd, because exchanging $U$ and $V$ leaves
+$\det(U+V)\det(U-V)$ unchanged when $d$ is even. For independent entries with mean zero
+and positive finite variance the central limit theorem makes the sign of this product
+asymptotically fair. For which other entry distributions is it so? Independence matters:
+if $\xi_j=\mathrm{diag}(g_j,g_j)$, the product is never negative.
+\item Proposition~\ref{prop:block} also needs $m$ odd. The scalar proof for even $m$
+uses that one coefficient $\xi$ changes $|U'|$ by at most $|\xi|$. Determinants have no
+such bound. Is the block stability probability at most $\frac12+o(1)$ for even $m$ and
+odd $d>1$, without moment assumptions?
+\end{enumerate}
+
+\section*{Data and code}
+There is no code or data: the results are proved above.
+
+\section*{Funding}
+The research program was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation program (grant agreement
+No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Google Cloud provided
+computational resources to the program through its education credits program (credit
+530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex
+Nexus Capital is named in the funding statement above.
+
+\section*{Declaration of generative AI in the research and writing}
+Anthropic Claude proposed the parity argument, pointed to the step of the proof discussed above and wrote a first draft. OpenAI Codex added the exact identity at odd degrees. A later
+Claude session removed the moment assumptions, added the statement on block symbols and
+wrote the present text. A further Claude session checked the proofs and removed a
+moment condition from the error bound. Checks by AI systems
+do not constitute external peer review.
+
+\appendix
+\section{Notation}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$r,s$; $m$ & number of diagonals below and above the main one; $m=r+s$\\
+$T_n$, $P$ & banded Toeplitz matrix and its symbol\\
+$G_m$ & the polynomial $z^rP(z)$\\
+$\nu$ & number of zeros of $G_m$ in the open unit disk $\D$\\
+$\T$ & unit circle\\
+$\xi_j$ & independent coefficients with a common distribution\\
+$U,V$; $U'$ & sums of coefficients with even and with odd index\\
+$D,S$ & $U'-V$ and $U'+V$\\
+$Q(X,l)$ & largest probability that $X$ lies in an interval of length $l$\\
+$W(t)$ & $\PP(|\xi_0|\ge t)$\\
+$d$ & block size\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+
+\bibitem{BCFJ}
+P.~Borwein, S.~Choi, R.~Ferguson and J.~Jankauskas,
+On Littlewood polynomials with prescribed number of zeros inside the unit disk,
+\emph{Canad.\ J.\ Math.}\ \textbf{67} (2015), no.~3, 507--526.
+
+\bibitem{BG}
+A.~B\"ottcher and S.~M.~Grudsky,
+\emph{Spectral properties of banded Toeplitz matrices},
+SIAM, Philadelphia, 2005.
+
+\bibitem{BS}
+A.~B\"ottcher and B.~Silbermann,
+\emph{Analysis of Toeplitz operators}, second edition,
+Springer, Berlin, 2006.
+
+\bibitem{Esseen}
+C.~G.~Esseen,
+On the concentration function of a sum of independent random variables,
+\emph{Z.\ Wahrscheinlichkeitstheorie verw.\ Geb.}\ \textbf{9} (1968), 290--308.
+
+\bibitem{HL}
+W.~K.~Hayman and E.~F.~Lingham,
+\emph{Research problems in function theory}, fiftieth anniversary edition,
+Springer, Cham, 2019.
+
+\bibitem{Manrique}
+P.~Manrique,
+The condition number of a random banded Toeplitz matrix is typically large,
+preprint, arXiv:2602.12581v1 (2026).
+
+\bibitem{Rogozin}
+B.~A.~Rogozin,
+On the increase of dispersion of sums of independent random variables,
+\emph{Theory Probab.\ Appl.}\ \textbf{6} (1961), no.~1, 97--99.
+
+\bibitem{Yakir}
+O.~Yakir,
+Approximately half of the roots of a random Littlewood polynomial are inside the disk,
+\emph{Studia Math.}\ \textbf{261} (2021), no.~2, 227--240.
+
+\end{thebibliography}
+\end{document}
